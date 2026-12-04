@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, ArrowRight, Heart, Sparkles } from 'lucide-react';
 import EsteeCaseStudy from './EsteeCaseStudy';
+import PricePilotCaseStudy from './PricePilotCaseStudy';
 import { Analytics } from '@vercel/analytics/react';
 
 function Avatar() {
@@ -64,7 +65,7 @@ function Avatar() {
 const projects = [
   { number: '01', label: 'ENTERPRISE DESIGN ENGINEERING', title: 'Estée Lauder Companies', description: 'Reusable React experiences across distinct beauty brands, with a focus on design fidelity and performance.', theme: 'estee', tags: ['React', 'Drupal', 'Cross-brand UI'], icon: 'ELC' },
   { number: '02', label: 'INDEPENDENT PRODUCT', title: 'BYOT Journal', description: 'An AI-powered journaling experience exploring reflection, personal growth, and voice-first interactions.', theme: 'byot', tags: ['Product design', 'React', 'AI'], icon: 'byot.' },
-  { number: '03', label: 'COMING SOON', title: 'Creative Playground', description: 'Small experiments in interaction, motion, and the delightful details that make interfaces feel alive.', theme: 'play', tags: ['Creative coding', 'Interaction'], icon: '✳' },
+  { number: '03', label: 'ENTERPRISE PRODUCT PROTOTYPE', title: 'PricePilot', description: 'A role-aware workspace for pricing exceptions, financial insights, and cross-departmental approvals.', theme: 'pricepilot', tags: ['Product design', 'Design engineering', 'AI-assisted'], icon: 'PricePilot' },
 ];
 
 export default function App() {
@@ -87,6 +88,7 @@ useEffect(() => {
 
   return () => window.removeEventListener('hashchange', onHashChange);
 }, []);
+  if (route.startsWith('#/work/pricepilot')) return <><PricePilotCaseStudy /><Analytics /></>;
   if (route.startsWith('#/work/estee')) return <EsteeCaseStudy />;
   return <>
     <header className="site-header"><a className="wordmark" href="#top" aria-label="Evelina Lurye, back to top">Evelina Lurye<span>.</span></a>
@@ -106,15 +108,12 @@ useEffect(() => {
       </section>
       <section id="work" className="work-section" aria-labelledby="work-heading"><div className="section-topline"><div><p className="section-kicker">THE THINGS I MAKE</p><h2 id="work-heading">Selected <em>work.</em></h2></div><span className="section-aside">A little design. A little code.<br/>A lot of curiosity.</span></div>
         <div className="projects">{projects.map(project => <article className="project-card" key={project.number}>
-          {project.number === '03' ? (
-            <div className={`project-art ${project.theme}`} aria-hidden="true"><span className="project-art-kicker">{project.label}</span><strong>{project.icon}</strong><span className="art-ornament">✳</span></div>
-          ) : (
-            <a className={`project-art project-art-link ${project.theme}`} href={project.number === '01' ? '#/work/estee' : 'https://byot-journal.com/'} aria-label={project.number === '01' ? 'Explore Estée Lauder case study' : 'Visit BYOT Journal (opens in a new tab)'} {...(project.number === '02' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}><span className="project-art-kicker">{project.label}</span><strong>{project.icon}</strong><span className="art-ornament" aria-hidden="true">✳</span></a>
-          )}
-          <div className="project-details"><div className="project-heading"><div><span className="project-number">{project.number} / {project.label}</span><h3>{project.title}</h3></div>{project.number === '03' ? <ArrowUpRight size={24} aria-hidden="true" /> : <a className="project-arrow-link" href={project.number === '01' ? '#/work/estee' : 'https://byot-journal.com/'} aria-label={project.number === '01' ? 'Explore Estée Lauder case study' : 'Visit BYOT Journal (opens in a new tab)'} {...(project.number === '02' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}><ArrowUpRight size={24} aria-hidden="true" /></a>}</div><p>{project.description}</p>{project.number === '01' && <a className="project-open" href="#/work/estee">Explore case study <ArrowUpRight size={16}/></a>}{project.number === '02' && <a className="project-open" href="https://byot-journal.com/" target="_blank" rel="noopener noreferrer">Visit live site <ArrowUpRight size={16}/></a>}<div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
+          <a className={`project-art project-art-link ${project.theme}`} href={project.number === '01' ? '#/work/estee' : project.number === '03' ? '#/work/pricepilot' : 'https://byot-journal.com/'} aria-label={`Explore ${project.title}`} {...(project.number === '02' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}><span className="project-art-kicker">{project.label}</span>{project.number === '03' ? <img className="pp-card-preview" src="/pricepilot/sales.webp" alt=""/> : <strong>{project.icon}</strong>}<span className="art-ornament" aria-hidden="true">✳</span></a>
+          <div className="project-details"><div className="project-heading"><div><span className="project-number">{project.number} / {project.label}</span><h3>{project.title}</h3></div><a className="project-arrow-link" href={project.number === '01' ? '#/work/estee' : project.number === '03' ? '#/work/pricepilot' : 'https://byot-journal.com/'} aria-label={`Explore ${project.title}`} {...(project.number === '02' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}><ArrowUpRight size={24}/></a></div><p>{project.description}</p><a className="project-open" href={project.number === '01' ? '#/work/estee' : project.number === '03' ? '#/work/pricepilot' : 'https://byot-journal.com/'} {...(project.number === '02' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{project.number === '02' ? 'Visit live site' : 'Explore case study'} <ArrowUpRight size={16}/></a><div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
         </article>)}</div>
-        <p className="work-note">Explore the Estée Lauder case study or visit BYOT Journal live. Additional case studies are in progress; card artwork is illustrative.</p>
+        <p className="work-note">Explore the case studies or visit BYOT Journal live.</p>
       </section>
+      <section className="pp-playground"><p className="section-kicker">COMING SOON / CREATIVE PLAYGROUND</p><h2>Room to <em>play.</em> ✳</h2><p>Small experiments in interaction, motion, and the delightful details that make interfaces feel alive.</p></section>
       <section id="about" className="about-section"><div className="about-sticker"><Sparkles size={35}/></div><div><p className="section-kicker">A LITTLE ABOUT ME</p><h2>Equal parts <em>logic</em><br/>and imagination<span className="period">.</span></h2><p>I'm a UX Engineer with a software engineering foundation and a love of thoughtful, expressive design. I care about the details people see—and the engineering that makes those details work.</p><a href="#contact" className="text-link">Say hello <ArrowRight size={20}/></a></div></section>
       <section id="contact" className="contact-section">
         <p className="section-kicker">LET'S MAKE SOMETHING GOOD</p><h2>Have something<br/><em>in mind?</em></h2><p>I'd love to hear about interesting design engineering opportunities.</p>
