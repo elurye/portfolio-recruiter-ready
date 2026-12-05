@@ -47,3 +47,33 @@
   border: 0;
   border-radius: 0;
 }
+@media (min-width: 651px) {
+  .pp-case .pp-comparison:has(
+    img[src$="/early-overview.webp"]
+  ) {
+    grid-template-columns:
+      minmax(0, 1.1517fr)
+      minmax(0, 1.8824fr);
+  }
+  .pp-case .pp-comparison:has(
+  img[src$="/dashboard-iteration.webp"]
+    ) {
+    grid-template-columns:
+        minmax(0, 1.1997fr)
+        minmax(0, 1.8755fr);
+    }
+}
+
+.pp-case .pp-comparison .pp-shot-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.pp-case .pp-comparison .pp-shot-trigger > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
