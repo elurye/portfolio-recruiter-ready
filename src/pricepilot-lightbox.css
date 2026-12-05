@@ -1,0 +1,31 @@
+.pp-shot-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  font: inherit;
+  border-radius: inherit;
+}
+.pp-shot-trigger:focus-visible { outline: 3px solid #64748b; outline-offset: 4px; }
+.pp-lightbox {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(96vw, 1800px);
+  max-width: 96vw;
+  max-height: 96dvh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: white;
+  overflow: auto;
+}
+.pp-lightbox::backdrop { background: rgba(10, 19, 30, .88); }
+.pp-lightbox-content { position: relative; padding: 48px 8px 12px; text-align: center; }
+.pp-shot .pp-lightbox img { display: block; width: auto; height: auto; max-width: 100%; max-height: 78dvh; object-fit: contain; margin: auto; border-radius: 6px; }
+.pp-lightbox-content p { color: white; margin: 12px 0 0; font-size: 14px; }
+.pp-lightbox-close { position: absolute; right: 8px; top: 4px; width: 36px; height: 36px; border: 1px solid #fff8; border-radius: 50%; background: #101f2e; color: white; font-size: 26px; line-height: 1; cursor: pointer; }
+.pp-lightbox-close:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+body:has(.pp-lightbox[open]) { overflow: hidden; }
