@@ -115,7 +115,21 @@ export default function App() {
       <section id="work" className="work-section" aria-labelledby="work-heading"><div className="section-topline"><div><p className="section-kicker">THE THINGS I MAKE</p><h2 id="work-heading">Selected <em>work.</em></h2></div><span className="section-aside">A little design. A little code.<br/>A lot of curiosity.</span></div>
         <div className="projects">{projects.map(project => <article className="project-card" key={project.number}>
           <a className={`project-art project-art-link ${project.theme}`} href={project.number === '01' ? '#/work/estee' : project.number === '03' ? '#/work/pricepilot' : '#/work/byot'} aria-label={`Explore ${project.title}`}><span className="project-art-kicker">{project.label}</span>{project.number === '03' ? <img className="pp-card-preview" src="/pricepilot/sales.webp" alt=""/> : <strong>{project.icon}</strong>}<span className="art-ornament" aria-hidden="true">✳</span></a>
-          <div className="project-details"><div className="project-heading"><div><span className="project-number">{project.number} / {project.label}</span><h3>{project.title}</h3></div><a className="project-arrow-link" href={project.number === '01' ? '#/work/estee' : project.number === '03' ? '#/work/pricepilot' : '#/work/byot'} aria-label={`Explore ${project.title}`}><ArrowUpRight size={24}/></a></div><p>{project.description}</p><a className="project-open" href={project.number === '01' ? '#/work/estee' : project.number === '03' ? '#/work/pricepilot' : '#/work/byot'}>Explore case study <ArrowUpRight size={16}/></a>{project.number === '02' && <a className="project-live-link" href="https://byot-journal.com/" target="_blank" rel="noopener noreferrer">Live product <ArrowUpRight size={14}/></a>}<div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
+          <div className="project-details"><div className="project-heading"><div><span className="project-number">{project.number} / {project.label}</span><h3>{project.title}</h3></div><a className="project-arrow-link" href={project.number === '01' ? '#/work/estee' : project.number === '03' ? '#/work/pricepilot' : '#/work/byot'} aria-label={`Explore ${project.title}`}><ArrowUpRight size={24}/></a></div><p>{project.description}</p><a className="project-open" href={project.number === '01' ? '#/work/estee' : project.number === '03' ? '#/work/pricepilot' : '#/work/byot'}>Explore case study <ArrowUpRight size={16}/></a>{(project.number === '02' || project.number === '03') && (
+  <a
+    className="project-live-link"
+    href={
+      project.number === '02'
+        ? 'https://byot-journal.com/'
+        : 'https://pricepilot-inc.vercel.app/'
+    }
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    {project.number === '02' ? 'Live product' : 'Live demo'}
+    <ArrowUpRight size={14} />
+  </a>
+)}<div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
         </article>)}</div>
         <p className="work-note">Explore the case studies or visit BYOT Journal live.</p>
       </section>

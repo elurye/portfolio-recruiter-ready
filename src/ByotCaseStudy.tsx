@@ -74,7 +74,7 @@ export default function ByotCaseStudy() {
       <div className="byot-hero-copy">
         <p className="case-eyebrow">BYOT JOURNAL · INDEPENDENT PRODUCT</p>
         <div className="byot-live-label"><i/> Live product · ongoing evolution</div>
-        <h1>Think out loud.<br/><em>See things differently.</em><span className="period">✳</span></h1>
+        <h1>Think out loud.<br/>See things differently.<span className="period">✳</span></h1>
         <p className="case-intro">A voice-first journal that helps people capture thoughts with less friction, reflect on their experiences, and explore different perspectives at their own pace.</p>
         <div className="case-tags"><span>Product strategy</span><span>UX research</span><span>React</span><span>AI-assisted development</span></div>
         <a className="primary-button" href={live} target="_blank" rel="noopener noreferrer">Visit live product <ArrowUpRight size={19}/></a>
@@ -87,7 +87,7 @@ export default function ByotCaseStudy() {
     </section>
 
     <Section label="THE OPPORTUNITY / 01">
-      <h2>Less effort to capture. <em>More room to reflect.</em></h2>
+      <h2>Less effort to capture. More room to reflect.</h2>
       <p>I wanted to journal consistently without the friction of typing or writing. The experiment became BYOT Journal: a private space to express thoughts out loud and receive optional, psychology-informed prompts and perspectives.</p>
       <div className="case-role-grid"><div><strong>My role</strong><span>Founder, product designer, UX engineer, AI-assisted implementation and testing</span></div><div><strong>Project type</strong><span>Independently launched web application · formative usability sessions · ongoing product development</span></div></div>
       <div className="byot-feature-preview"><Shot file="dashboard-overview.webp" alt="Actual BYOT dashboard with the recorded 226-day streak, New Entry and Speak buttons, and reflection links" caption="December 2026 · live dashboard: capture, streak and reflection; personal trend keywords redacted."/></div>
@@ -96,7 +96,7 @@ export default function ByotCaseStudy() {
     </Section>
 
     <Section label="PRODUCT EVOLUTION / 02">
-      <h2>Start with the behavior, <em>not the technology.</em></h2>
+      <h2>Start with the behavior, not the technology.</h2>
       <p>My first prototype was a private video diary. The appeal was capturing thoughts in the moment, without an audience. But early exports focused on visible gestures and generic descriptions rather than what I was actually saying. Video added complexity and cost without reliably supporting the intended reflection.</p>
       <div className="byot-evidence-pair byot-pivot-evidence">
         <div><span className="byot-evidence-label">April 2026 · video experiment</span><h3>What the camera saw</h3><Shot file="video-diary-export.webp" alt="Actual V-Diary export with descriptions of facial expressions and hair adjustment rather than a faithful transcription" caption="Original export excerpt: the AI narrated physical gestures instead of capturing the spoken reflection."/><p>Video capture proved to be a distraction from the reason I wanted to journal.</p></div>
@@ -116,7 +116,7 @@ export default function ByotCaseStudy() {
     </Section>
 
     <Section label="FORMATIVE RESEARCH / 03">
-      <h2>Listening to people, <em>not just collecting feedback.</em></h2>
+      <h2>Listening to people, not just collecting feedback.</h2>
       <p>In observed usability sessions, I invited participants to try recording, review AI feedback and explore the product. Several already journaled or used conversational AI. Their feedback revealed where reflection felt helpful and where the interface became a barrier.</p>
       <div className="byot-quote"><Heart size={26}/><blockquote>“I think that the words are too heavy.”</blockquote><span>Participant feedback during a formative session</span></div>
       <div className="byot-research">{research.map(item => <article key={item.title}><div><h3>{item.title}</h3><span className={'byot-status ' + (item.status === 'Shipped' ? 'done' : '')}>{item.status === 'Shipped' && <Check size={13}/>} {item.status}</span></div><div><b>Observed</b><p>{item.observed}</p></div><div><b>Design response</b><p>{item.action}</p></div>{item.title === 'Sign-in interrupted the first entry' && <div className="byot-research-evidence"><Shot file="first-signin.webp" alt="Early sign-in dialog over a trial journal with Firebase invalid credential error" caption="Usability recording: sign-in returned an invalid-credential error before the participant could save an entry. Google sign-in was a successful alternative in a later session."/></div>}</article>)}</div>
@@ -124,7 +124,7 @@ export default function ByotCaseStudy() {
     </Section>
 
     <Section label="REFLECTION EXPERIENCE / 04">
-      <h2>Simple by default. <em>Insightful by choice.</em></h2>
+      <h2>Simple by default. Insightful by choice.</h2>
       <p>Initially, I displayed the complete AI analysis because I enjoyed reading it. Participants found the volume of text overwhelming. The solution was not to remove depth entirely, but to make it available when people wanted it.</p>
       <div className="byot-reflection-comparison">
         <article><span className="byot-evidence-label">Earlier · May 2026</span><h3>Everything at once</h3><Shot file="early-analysis.webp" alt="Early entry analysis with long Transactional Analysis, Dissonance Found even when no issue existed, and a follow-up question" caption="Actual formative-session screen, with participant text redacted. The Dissonance Found card appears even when there was no significant dissonance." tall/><p>The labels and length made people work harder to understand the feedback.</p></article>
@@ -142,7 +142,7 @@ export default function ByotCaseStudy() {
     </Section>
 
     <Section label="PRODUCT LEARNING / 05">
-      <h2>More features aren't always <em>more value.</em></h2>
+      <h2>More features aren't always more value.</h2>
       <p>Using the product daily changed my understanding of what mattered. I often capture a thought and walk away; when I do reflect, the brief summary and ego-state or alignment insight are my first stops. Revisiting a week or month of entries can help me notice recurring patterns. Charts were interesting initially, but became less essential to my routine.</p>
       <div className="byot-learning-item"><div className="byot-learning-head"><div><h3>Reports need personal history</h3><p>A new account has almost nothing meaningful to analyze. Users had little interest in detailed reports during a first-session test, whereas my own history makes longer reflection valuable. The cumulative cognitive analysis is also lost when leaving the page today.</p></div><span className="byot-status">Refocus</span></div>
         <div className="byot-evidence-pair byot-reports-compare"><div><span className="byot-evidence-label">One entry · early test</span><Shot file="empty-reports.webp" alt="Early Emotional Pulse screen with only one plotted point and a nearly empty pulse profile" caption="A sparse report cannot yet reveal meaningful patterns."/></div><div><span className="byot-evidence-label">History · daily use</span><Shot file="populated-reports.webp" alt="Later Emotional Pulse report showing a 30-day line chart and sentiment bars" caption="My anonymized personal history illustrates how the same report becomes richer over time; not an aggregate user metric."/></div></div>
@@ -157,7 +157,7 @@ export default function ByotCaseStudy() {
     </Section>
 
     <Section label="DESIGN ENGINEERING / 06">
-      <h2>Trust is part of <em>the interaction.</em></h2>
+      <h2>Trust is part of the interaction.</h2>
       <p>When people share something personal, the most important technical requirement is not losing it. The experience needs to remain useful even if AI processing is delayed or unavailable.</p>
       <div className="byot-architecture"><div className="byot-arch-heading"><span>VOICE CAPTURE & REFLECTION</span><span>Current implementation, simplified</span></div><div className="byot-arch-flow"><div><Mic size={23}/><strong>Record</strong><small>Live transcript</small></div><ArrowRight size={20}/><div><AudioLines size={23}/><strong>Stop</strong><small>Audio context for cleanup</small></div><ArrowRight size={20}/><div><Sparkles size={23}/><strong>Reflect</strong><small>Server-side AI synthesis</small></div><ArrowRight size={20}/><div><BookOpen size={23}/><strong>Save</strong><small>Text and insights</small></div></div><div className="byot-arch-note"><LockKeyhole size={19}/><span>Audio is processed for transcription but not stored as a replayable recording in the journal.</span></div></div>
       <div className="byot-service-evidence"><Shot file="processing-error.webp" alt="Observed transcript synthesis failure with an AbortSignal unsupported-function error" caption="Actual usability-session service failure. This illustrates the need for understandable errors and a safe retry path; it is not evidence of the later credential issue."/></div>
@@ -166,19 +166,19 @@ export default function ByotCaseStudy() {
     </Section>
 
     <Section label="MARKET EXPLORATION / 07">
-      <h2>What makes reflection <em>worth returning to?</em></h2>
+      <h2>What makes reflection worth returning to?</h2>
       <p>After launching BYOT, I tried Untold and Rosebud. Both offered thoughtful voice journaling and retrospective features. I used Day One and Stoic previously as more traditional journaling references. Rather than compete on the number of features, I wanted to understand which interaction patterns could strengthen BYOT's core experience.</p>
       <div className="byot-market"><article><h3>Untold</h3><span>Voice-first reference</span><p>Post-recording transcription, rich written feedback, audio replay and follow-up prompts. I saw an opportunity to maintain BYOT's live transcription while exploring connected reflections.</p></article><article><h3>Rosebud</h3><span>Voice-first reference</span><p>Clear summaries, mood cues and longer-term reflection. It reinforced the potential of concise, meaningful insights and thoughtful weekly summaries.</p></article><article><h3>BYOT</h3><span>My focus</span><p>Live transcription, optional lenses for reflection, alignment reframes and personal history. Test whether users find those patterns useful over time.</p></article></div>
       <p className="case-caption">Personal, limited hands-on exploration; not a comprehensive feature comparison or a claim of competitive uniqueness.</p>
     </Section>
 
     <Section label="NEXT ITERATION / 08">
-      <h2>Design for a moment, <em>then for a habit.</em></h2>
+      <h2>Design for a moment, then for a habit.</h2>
       <p>The next redesign will narrow the product around a simple loop: express, understand and rediscover. It will shift BYOT from an all-in-one planner toward a private thought companion.</p>
       <div className="byot-roadmap"><article><span>01</span><Mic size={24}/><h3>Express</h3><p>One obvious way to start speaking, with clear recording, processing and recovery states.</p><small>Test: independent first entry completion.</small></article><article><span>02</span><Lightbulb size={24}/><h3>Understand</h3><p>A concise reflection screen, optional depth and simple prompts that can become connected entries.</p><small>Test: comprehension and usefulness.</small></article><article><span>03</span><BookOpen size={24}/><h3>Rediscover</h3><p>Meaningful recent entries and saved periodic summaries; keep reports secondary to reflective content.</p><small>Test: return behavior and perceived value.</small></article></div>
       <div className="byot-outcome"><h3>Where the product stands today</h3><p>BYOT is launched and has been used in formative sessions, but acquiring and retaining independent users remains an open challenge. I'll use the redesign and further usability testing to explore onboarding, returning to past entries, and the value of paid features. No conversion or retention lift is claimed yet.</p></div>
     </Section>
-    <section className="case-ending byot-ending"><span>PRIVATE CAPTURE. OPTIONAL DEPTH.</span><h2>Bring your <em>own thoughts.</em></h2><p>Explore the live product while its next chapter takes shape.</p><a className="primary-button" href={live} target="_blank" rel="noopener noreferrer">Visit BYOT Journal <ArrowUpRight size={19}/></a><p><a className="case-back" href="#work"><ArrowLeft size={17}/> Back to selected work</a></p></section>
+    <section className="case-ending byot-ending"><span>PRIVATE CAPTURE. OPTIONAL DEPTH.</span><h2>Bring your own thoughts.</h2><p>Explore the live product while its next chapter takes shape.</p><a className="primary-button" href={live} target="_blank" rel="noopener noreferrer">Visit BYOT Journal <ArrowUpRight size={19}/></a><p><a className="case-back" href="#work"><ArrowLeft size={17}/> Back to selected work</a></p></section>
     <footer className="case-footer byot-footer"><span>© {new Date().getFullYear()} Evelina Lurye</span><span>Designed with curiosity. Built with care. ✳</span></footer>
   </main>;
 }
