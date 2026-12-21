@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, AudioLines, BookOpen, Brain, Check, ChevronDown, Heart, Lightbulb, LockKeyhole, Mic, Sparkles, X } from 'lucide-react';
+import DesignAsterisk from './DesignAsterisk';
 import './byot.css';
 
 const live = 'https://byot-journal.com/';
@@ -74,7 +75,7 @@ export default function ByotCaseStudy() {
       <div className="byot-hero-copy">
         <p className="case-eyebrow">BYOT JOURNAL · INDEPENDENT PRODUCT</p>
         <div className="byot-live-label"><i/> Live product · ongoing evolution</div>
-        <h1>Think out loud.<br/>See things differently.<span className="period">✳</span></h1>
+        <h1>Think out loud.<br/>See things differently.<span className="period"><DesignAsterisk /></span></h1>
         <p className="case-intro">A voice-first journal that helps people capture thoughts with less friction, reflect on their experiences, and explore different perspectives at their own pace.</p>
         <div className="case-tags"><span>Product strategy</span><span>UX research</span><span>React</span><span>AI-assisted development</span></div>
         <a className="primary-button" href={live} target="_blank" rel="noopener noreferrer">Visit live product <ArrowUpRight size={19}/></a>
@@ -179,6 +180,6 @@ export default function ByotCaseStudy() {
       <div className="byot-outcome"><h3>Where the product stands today</h3><p>BYOT is launched and has been used in formative sessions, but acquiring and retaining independent users remains an open challenge. I'll use the redesign and further usability testing to explore onboarding, returning to past entries, and the value of paid features. No conversion or retention lift is claimed yet.</p></div>
     </Section>
     <section className="case-ending byot-ending"><span>PRIVATE CAPTURE. OPTIONAL DEPTH.</span><h2>Bring your own thoughts.</h2><p>Explore the live product while its next chapter takes shape.</p><a className="primary-button" href={live} target="_blank" rel="noopener noreferrer">Visit BYOT Journal <ArrowUpRight size={19}/></a><p><a className="case-back" href="/#work"><ArrowLeft size={17}/> Back to selected work</a></p></section>
-    <footer className="case-footer byot-footer"><span>© {new Date().getFullYear()} Evelina Lurye</span><span>Designed with curiosity. Built with care. ✳</span></footer>
+    <footer className="case-footer byot-footer"><span>© {new Date().getFullYear()} Evelina Lurye</span><span>Designed with curiosity. Built with care. <DesignAsterisk /></span></footer>
   </main>;
 }
