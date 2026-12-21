@@ -136,7 +136,7 @@ export default function App() {
       <section className="pp-playground"><p className="section-kicker">COMING SOON / CREATIVE PLAYGROUND</p><h2>Room to <em>play.</em> ✳</h2><p>Small experiments in interaction, motion, and the delightful details that make interfaces feel alive.</p></section>
       <section id="about" className="about-section"><div className="about-sticker"><Sparkles size={35}/></div><div><p className="section-kicker">A LITTLE ABOUT ME</p><h2>Equal parts <em>logic</em><br/>and imagination<span className="period">.</span></h2><p>I'm a UX Engineer with a software engineering foundation and a love of thoughtful, expressive design. I care about the details people see—and the engineering that makes those details work.</p><a href="#contact" className="text-link">Say hello <ArrowRight size={20}/></a></div></section>
       <section id="contact" className="contact-section">
-        <p className="section-kicker">LET'S MAKE SOMETHING GOOD</p><h2>Have something<br/><em>in mind?</em></h2><p>I'd love to hear about interesting design engineering opportunities.</p>
+        <p className="section-kicker">LET'S MAKE SOMETHING GOOD</p><h2>Have something<br/>in mind<span class="question-mark">?</span></h2><p>I'd love to hear about interesting design engineering opportunities.</p>
         <p className="contact-placeholder">
           <a href="mailto:evelinalurye@gmail.com" rel="noopener noreferrer" data-token-index="1">
             <span>evelinalurye@gmail.com</span></a> <span className="spacer-left">|</span>
