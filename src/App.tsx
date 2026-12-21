@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, ArrowRight, Heart, Sparkles } from 'lucide-react';
 import EsteeCaseStudy from './EsteeCaseStudy';
 import PricePilotCaseStudy from './PricePilotCaseStudy';
+import ByotCaseStudy from './ByotCaseStudy';
 import { Analytics } from '@vercel/analytics/react';
 
 function Avatar() {
@@ -64,30 +65,35 @@ function Avatar() {
 
 const projects = [
   { number: '01', label: 'ENTERPRISE DESIGN ENGINEERING', title: 'Estée Lauder Companies', description: 'Reusable React experiences across distinct beauty brands, with a focus on design fidelity and performance.', theme: 'estee', tags: ['React', 'Drupal', 'Cross-brand UI'], icon: 'ELC' },
-  { number: '02', label: 'INDEPENDENT PRODUCT', title: 'BYOT Journal', description: 'An AI-powered journaling experience exploring reflection, personal growth, and voice-first interactions.', theme: 'byot', tags: ['Product design', 'React', 'AI'], icon: 'byot.' },
+  { number: '02', label: 'INDEPENDENT PRODUCT', title: 'BYOT Journal', description: 'A launched voice-first journal evolving through usability research, personal reflection, and AI-assisted design engineering.', theme: 'byot', tags: ['Product design', 'React', 'AI'], icon: 'byot.' },
   { number: '03', label: 'ENTERPRISE PRODUCT PROTOTYPE', title: 'PricePilot', description: 'A role-aware workspace for pricing exceptions, financial insights, and cross-departmental approvals.', theme: 'pricepilot', tags: ['Product design', 'Design engineering', 'AI-assisted'], icon: 'PricePilot' },
 ];
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [route, setRoute] = useState(window.location.hash);
+  const lastRoute = useRef(route);
 
-useEffect(() => {
-  const onHashChange = () => {
-    const hash = window.location.hash;
-
-    setRoute(hash);
-
-    // Only reset scroll when navigating between application pages.
-    if (hash.startsWith('#/')) {
-      window.scrollTo(0, 0);
+  useEffect(() => {
+    const onHashChange = () => setRoute(window.location.hash);
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+  useEffect(() => {
+    const previous = lastRoute.current;
+    lastRoute.current = route;
+    // The destination must be mounted before restoring its scroll position.
+    if (route.startsWith('#/')) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else if (previous.startsWith('#/')) {
+      if (route === '#work' || route === '#about' || route === '#contact' || route === '#top') {
+        document.getElementById(route.slice(1))?.scrollIntoView({ behavior: 'instant' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
     }
-  };
-
-  window.addEventListener('hashchange', onHashChange);
-
-  return () => window.removeEventListener('hashchange', onHashChange);
-}, []);
+  }, [route]);
+  if (route.startsWith('#/work/byot')) return <><ByotCaseStudy /><Analytics /></>;
   if (route.startsWith('#/work/pricepilot')) return <><PricePilotCaseStudy /><Analytics /></>;
   if (route.startsWith('#/work/estee')) return <EsteeCaseStudy />;
   return <>
@@ -108,8 +114,8 @@ useEffect(() => {
       </section>
       <section id="work" className="work-section" aria-labelledby="work-heading"><div className="section-topline"><div><p className="section-kicker">THE THINGS I MAKE</p><h2 id="work-heading">Selected <em>work.</em></h2></div><span className="section-aside">A little design. A little code.<br/>A lot of curiosity.</span></div>
         <div className="projects">{projects.map(project => <article className="project-card" key={project.number}>
-          <a className={`project-art project-art-link ${project.theme}`} href={project.number === '01' ? '#/work/estee' : project.number === '03' ? '#/work/pricepilot' : 'https://byot-journal.com/'} aria-label={`Explore ${project.title}`} {...(project.number === '02' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}><span className="project-art-kicker">{project.label}</span>{project.number === '03' ? <img className="pp-card-preview" src="/pricepilot/sales.webp" alt=""/> : <strong>{project.icon}</strong>}<span className="art-ornament" aria-hidden="true">✳</span></a>
-          <div className="project-details"><div className="project-heading"><div><span className="project-number">{project.number} / {project.label}</span><h3>{project.title}</h3></div><a className="project-arrow-link" href={project.number === '01' ? '#/work/estee' : project.number === '03' ? '#/work/pricepilot' : 'https://byot-journal.com/'} aria-label={`Explore ${project.title}`} {...(project.number === '02' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}><ArrowUpRight size={24}/></a></div><p>{project.description}</p><a className="project-open" href={project.number === '01' ? '#/work/estee' : project.number === '03' ? '#/work/pricepilot' : 'https://byot-journal.com/'} {...(project.number === '02' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{project.number === '02' ? 'Visit live site' : 'Explore case study'} <ArrowUpRight size={16}/></a><div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
+          <a className={`project-art project-art-link ${project.theme}`} href={project.number === '01' ? '#/work/estee' : project.number === '03' ? '#/work/pricepilot' : '#/work/byot'} aria-label={`Explore ${project.title}`}><span className="project-art-kicker">{project.label}</span>{project.number === '03' ? <img className="pp-card-preview" src="/pricepilot/sales.webp" alt=""/> : <strong>{project.icon}</strong>}<span className="art-ornament" aria-hidden="true">✳</span></a>
+          <div className="project-details"><div className="project-heading"><div><span className="project-number">{project.number} / {project.label}</span><h3>{project.title}</h3></div><a className="project-arrow-link" href={project.number === '01' ? '#/work/estee' : project.number === '03' ? '#/work/pricepilot' : '#/work/byot'} aria-label={`Explore ${project.title}`}><ArrowUpRight size={24}/></a></div><p>{project.description}</p><a className="project-open" href={project.number === '01' ? '#/work/estee' : project.number === '03' ? '#/work/pricepilot' : '#/work/byot'}>Explore case study <ArrowUpRight size={16}/></a>{project.number === '02' && <a className="project-live-link" href="https://byot-journal.com/" target="_blank" rel="noopener noreferrer">Live product <ArrowUpRight size={14}/></a>}<div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
         </article>)}</div>
         <p className="work-note">Explore the case studies or visit BYOT Journal live.</p>
       </section>
