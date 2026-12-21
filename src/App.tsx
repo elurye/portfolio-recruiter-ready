@@ -71,31 +71,29 @@ const projects = [
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [route, setRoute] = useState(window.location.hash);
-  const lastRoute = useRef(route);
+  const route = window.location.pathname.replace(/\/+$/, '') || '/';
 
   useEffect(() => {
-    const onHashChange = () => setRoute(window.location.hash);
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
-  useEffect(() => {
-    const previous = lastRoute.current;
-    lastRoute.current = route;
-    // The destination must be mounted before restoring its scroll position.
-    if (route.startsWith('#/')) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    } else if (previous.startsWith('#/')) {
-      if (route === '#work' || route === '#about' || route === '#contact' || route === '#top') {
-        document.getElementById(route.slice(1))?.scrollIntoView({ behavior: 'instant' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'instant' });
+    if (route === '/') {
+      const id = window.location.hash.slice(1);
+
+      if (['work', 'about', 'contact', 'top'].includes(id)) {
+        document.getElementById(id)?.scrollIntoView({
+          behavior: 'instant'
+        });
       }
     }
   }, [route]);
-  if (route.startsWith('#/work/byot')) return <><ByotCaseStudy /><Analytics /></>;
-  if (route.startsWith('#/work/pricepilot')) return <><PricePilotCaseStudy /><Analytics /></>;
-  if (route.startsWith('#/work/estee')) return <EsteeCaseStudy />;
+
+  if (route === '/work/byot')
+    return <><ByotCaseStudy /><Analytics /></>;
+
+  if (route === '/work/pricepilot')
+    return <><PricePilotCaseStudy /><Analytics /></>;
+
+  if (route === '/work/estee')
+    return <><EsteeCaseStudy /><Analytics /></>;
+  
   return <>
     <header className="site-header"><a className="wordmark" href="#top" aria-label="Evelina Lurye, back to top">Evelina Lurye<span>.</span></a>
       <button className="mobile-menu" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(v => !v)}>{menuOpen ? 'Close' : 'Menu'}</button>
@@ -114,8 +112,8 @@ export default function App() {
       </section>
       <section id="work" className="work-section" aria-labelledby="work-heading"><div className="section-topline"><div><p className="section-kicker">THE THINGS I MAKE</p><h2 id="work-heading">Selected <em>work.</em></h2></div><span className="section-aside">A little design. A little code.<br/>A lot of curiosity.</span></div>
         <div className="projects">{projects.map(project => <article className="project-card" key={project.number}>
-          <a className={`project-art project-art-link ${project.theme}`} href={project.number === '01' ? '#/work/estee' : project.number === '03' ? '#/work/pricepilot' : '#/work/byot'} aria-label={`Explore ${project.title}`}><span className="project-art-kicker">{project.label}</span>{project.number === '03' ? <img className="pp-card-preview" src="/pricepilot/sales.webp" alt=""/> : <strong>{project.icon}</strong>}<span className="art-ornament" aria-hidden="true">✳</span></a>
-          <div className="project-details"><div className="project-heading"><div><span className="project-number">{project.number} / {project.label}</span><h3>{project.title}</h3></div><a className="project-arrow-link" href={project.number === '01' ? '#/work/estee' : project.number === '03' ? '#/work/pricepilot' : '#/work/byot'} aria-label={`Explore ${project.title}`}><ArrowUpRight size={24}/></a></div><p>{project.description}</p><a className="project-open" href={project.number === '01' ? '#/work/estee' : project.number === '03' ? '#/work/pricepilot' : '#/work/byot'}>Explore case study <ArrowUpRight size={16}/></a>{(project.number === '02' || project.number === '03') && (
+          <a className={`project-art project-art-link ${project.theme}`} href={project.number === '01' ? '/work/estee' : project.number === '03' ? '/work/pricepilot' : '/work/byot'} aria-label={`Explore ${project.title}`}><span className="project-art-kicker">{project.label}</span>{project.number === '03' ? <img className="pp-card-preview" src="/pricepilot/sales.webp" alt=""/> : <strong>{project.icon}</strong>}<span className="art-ornament" aria-hidden="true">✳</span></a>
+          <div className="project-details"><div className="project-heading"><div><span className="project-number">{project.number} / {project.label}</span><h3>{project.title}</h3></div><a className="project-arrow-link" href={project.number === '01' ? '/work/estee' : project.number === '03' ? '/work/pricepilot' : '/work/byot'} aria-label={`Explore ${project.title}`}><ArrowUpRight size={24}/></a></div><p>{project.description}</p><a className="project-open" href={project.number === '01' ? '/work/estee' : project.number === '03' ? '/work/pricepilot' : '/work/byot'}>Explore case study <ArrowUpRight size={16}/></a>{(project.number === '02' || project.number === '03') && (
   <a
     className="project-live-link"
     href={

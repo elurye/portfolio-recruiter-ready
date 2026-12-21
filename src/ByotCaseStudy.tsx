@@ -69,7 +69,7 @@ export default function ByotCaseStudy() {
     return () => { document.title = original; };
   }, []);
   return <main className="case-page byot-case" id="top">
-    <div className="case-top"><a href="#work" className="case-back"><ArrowLeft size={17}/> Back to selected work</a><span>02 / SELECTED WORK</span></div>
+    <div className="case-top"><a href="/#work" className="case-back"><ArrowLeft size={17}/> Back to selected work</a><span>02 / SELECTED WORK</span></div>
     <section className="case-hero byot-hero">
       <div className="byot-hero-copy">
         <p className="case-eyebrow">BYOT JOURNAL · INDEPENDENT PRODUCT</p>
@@ -178,7 +178,7 @@ export default function ByotCaseStudy() {
       <div className="byot-roadmap"><article><span>01</span><Mic size={24}/><h3>Express</h3><p>One obvious way to start speaking, with clear recording, processing and recovery states.</p><small>Test: independent first entry completion.</small></article><article><span>02</span><Lightbulb size={24}/><h3>Understand</h3><p>A concise reflection screen, optional depth and simple prompts that can become connected entries.</p><small>Test: comprehension and usefulness.</small></article><article><span>03</span><BookOpen size={24}/><h3>Rediscover</h3><p>Meaningful recent entries and saved periodic summaries; keep reports secondary to reflective content.</p><small>Test: return behavior and perceived value.</small></article></div>
       <div className="byot-outcome"><h3>Where the product stands today</h3><p>BYOT is launched and has been used in formative sessions, but acquiring and retaining independent users remains an open challenge. I'll use the redesign and further usability testing to explore onboarding, returning to past entries, and the value of paid features. No conversion or retention lift is claimed yet.</p></div>
     </Section>
-    <section className="case-ending byot-ending"><span>PRIVATE CAPTURE. OPTIONAL DEPTH.</span><h2>Bring your own thoughts.</h2><p>Explore the live product while its next chapter takes shape.</p><a className="primary-button" href={live} target="_blank" rel="noopener noreferrer">Visit BYOT Journal <ArrowUpRight size={19}/></a><p><a className="case-back" href="#work"><ArrowLeft size={17}/> Back to selected work</a></p></section>
+    <section className="case-ending byot-ending"><span>PRIVATE CAPTURE. OPTIONAL DEPTH.</span><h2>Bring your own thoughts.</h2><p>Explore the live product while its next chapter takes shape.</p><a className="primary-button" href={live} target="_blank" rel="noopener noreferrer">Visit BYOT Journal <ArrowUpRight size={19}/></a><p><a className="case-back" href="/#work"><ArrowLeft size={17}/> Back to selected work</a></p></section>
     <footer className="case-footer byot-footer"><span>© {new Date().getFullYear()} Evelina Lurye</span><span>Designed with curiosity. Built with care. ✳</span></footer>
   </main>;
 }
