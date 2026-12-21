@@ -139,7 +139,7 @@ export default function App() {
         </article>)}</div>
         <p className="work-note">Explore the case studies or visit BYOT Journal live.</p>
       </section>
-      <section className="pp-playground"><p className="section-kicker">COMING SOON / CREATIVE PLAYGROUND</p><h2>Room to <em>play.</em> ✳</h2><p>Small experiments in interaction, motion, and the delightful details that make interfaces feel alive.</p></section>
+      <section className="pp-playground"><p className="section-kicker">COMING SOON / CREATIVE PLAYGROUND</p><h2>Room to <em>play.</em> <DesignAsterisk /></h2><p>Small experiments in interaction, motion, and the delightful details that make interfaces feel alive.</p></section>
       <section id="about" className="about-section"><div className="about-sticker"><Sparkles size={35}/></div><div><p className="section-kicker">A LITTLE ABOUT ME</p><h2>Equal parts <em>logic</em><br/>and imagination<span className="period">.</span></h2><p>I'm a UX Engineer with a software engineering foundation and a love of thoughtful, expressive design. I care about the details people see—and the engineering that makes those details work.</p><a href="#contact" className="text-link">Say hello <ArrowRight size={20}/></a></div></section>
       <section id="contact" className="contact-section">
         <p className="section-kicker">LET'S MAKE SOMETHING GOOD</p><h2>Have something<br/>in mind<span className="question-mark">?</span></h2><p>I'd love to hear about interesting design engineering opportunities.</p>
@@ -152,7 +152,7 @@ export default function App() {
             <span>https://github.com/elurye</span></a>
         </p>
       </section>
-    </main><footer><span>© {new Date().getFullYear()} Evelina Lurye</span><span>Designed with curiosity. Built with care. <span aria-hidden="true">✳</span></span></footer>
+    </main><footer><span>© {new Date().getFullYear()} Evelina Lurye</span><span>Designed with curiosity. Built with care. <span aria-hidden="true"><DesignAsterisk /></span></span></footer>
      <Analytics />
   </>;
 }
