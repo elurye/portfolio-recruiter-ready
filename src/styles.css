@@ -94,3 +94,32 @@
   border-radius: 6px;
 }
 @media(prefers-reduced-motion:reduce){.project-art-link,.project-arrow-link{transition:none}.project-art-link:hover,.project-arrow-link:hover{transform:none}}
+.project-art.has-preview {
+  padding: 52px 18px 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-preview-frame {
+  width: 100%;
+  max-width: 420px;
+  max-height: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 26px #0003;
+}
+
+.project-preview-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.pp-playground {
+  padding: 55px clamp(24px, 5vw, 84px);
+  background: #171719;
+  color: #fff;
+}

@@ -65,9 +65,36 @@ function Avatar() {
 }
 
 const projects = [
-  { number: '01', label: 'ENTERPRISE DESIGN ENGINEERING', title: 'Estée Lauder Companies', description: 'Reusable React experiences across distinct beauty brands, with a focus on design fidelity and performance.', theme: 'estee', tags: ['React', 'Drupal', 'Cross-brand UI'], icon: 'ELC' },
-  { number: '02', label: 'INDEPENDENT PRODUCT', title: 'BYOT Journal', description: 'A launched voice-first journal evolving through usability research, personal reflection, and AI-assisted design engineering.', theme: 'byot', tags: ['Product design', 'React', 'AI'], icon: 'byot.' },
-  { number: '03', label: 'ENTERPRISE PRODUCT PROTOTYPE', title: 'PricePilot', description: 'A role-aware workspace for pricing exceptions, financial insights, and cross-departmental approvals.', theme: 'pricepilot', tags: ['Product design', 'Design engineering', 'AI-assisted'], icon: 'PricePilot' },
+  {
+    number: '01',
+    label: 'ENTERPRISE DESIGN ENGINEERING',
+    title: 'Estée Lauder Companies',
+    description: 'Reusable React experiences across distinct beauty brands, with a focus on design fidelity and performance.',
+    theme: 'estee',
+    tags: ['React', 'Drupal', 'Cross-brand UI'],
+    icon: 'ELC',
+    preview: '/brand/glam-desktop.webp'
+  },
+  {
+    number: '02',
+    label: 'INDEPENDENT PRODUCT',
+    title: 'BYOT Journal',
+    description: 'A launched voice-first journal evolving through usability research, personal reflection, and AI-assisted design engineering.',
+    theme: 'byot',
+    tags: ['Product design', 'React', 'AI'],
+    icon: 'byot.',
+    preview: '/byot/mind-atlas.webp'
+  },
+  {
+    number: '03',
+    label: 'ENTERPRISE PRODUCT PROTOTYPE',
+    title: 'PricePilot',
+    description: 'A role-aware workspace for pricing exceptions, financial insights, and cross-departmental approvals.',
+    theme: 'pricepilot',
+    tags: ['Product design', 'Design engineering', 'AI-assisted'],
+    icon: 'PricePilot',
+    preview: '/pricepilot/sales.webp'
+  },
 ];
 
 export default function App() {
@@ -113,7 +140,23 @@ export default function App() {
       </section>
       <section id="work" className="work-section" aria-labelledby="work-heading"><div className="section-topline"><div><p className="section-kicker">THE THINGS I MAKE</p><h2 id="work-heading">Selected <em>work.</em></h2></div><span className="section-aside">A little design. A little code.<br/>A lot of curiosity.</span></div>
         <div className="projects">{projects.map(project => <article className="project-card" key={project.number}>
-          <a className={`project-art project-art-link ${project.theme}`} href={project.number === '01' ? '/work/estee' : project.number === '03' ? '/work/pricepilot' : '/work/byot'} aria-label={`Explore ${project.title}`}><span className="project-art-kicker">{project.label}</span>{project.number === '03' ? <img className="pp-card-preview" src="/pricepilot/sales.webp" alt=""/> : <strong>{project.icon}</strong>}<span className="art-ornament" aria-hidden="true"><DesignAsterisk /></span></a>
+          <a
+  className={`project-art project-art-link has-preview ${project.theme}`}
+  href={`/work/${project.theme}`}
+  aria-label={`Explore ${project.title}`}
+>
+  <span className="project-art-kicker">
+    {project.label}
+  </span>
+
+  <div className="project-preview-frame">
+    <img
+      src={project.preview}
+      alt=""
+      loading="lazy"
+    />
+  </div>
+</a>
           <div className="project-details"><div className="project-heading"><div><span className="project-number">{project.number} / {project.label}</span><h3>
   <a
     className="project-title-link"
