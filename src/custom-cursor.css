@@ -1,0 +1,66 @@
+/* A quiet arrow for browsing; an illustrated hand for interactive elements. */
+.portfolio-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  visibility: hidden;
+  contain: layout style;
+}
+.portfolio-cursor[data-visible="true"] { visibility: visible; }
+/* Both layers share the same tip. The cream keyline gives the charcoal
+   arrow contrast on darker surfaces without becoming a decorative halo. */
+.portfolio-cursor::before,
+.portfolio-cursor::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 19px;
+  height: 24px;
+  pointer-events: none;
+  clip-path: polygon(0 0, 98% 52%, 57% 58%, 78% 89%, 60% 100%, 37% 67%, 12% 91%);
+}
+.portfolio-cursor::before { background: #f8f6f1; }
+.portfolio-cursor::after {
+  background: #242326;
+  transform: translate(1px, 1.2px) scale(.83);
+  transform-origin: 0 0;
+}
+.portfolio-cursor[data-kind="interactive"]::before,
+.portfolio-cursor[data-kind="interactive"]::after {
+  opacity: 0;
+}
+.portfolio-cursor-hand {
+  position: absolute;
+  top: -.6px;
+  left: -6.3px;
+  width: 21.6px;
+  height: 36px;
+  pointer-events: none;
+  display: block;
+  opacity: 0;
+  background: url('./assets/cursor-hand-upright.webp') center / contain no-repeat;
+  filter: saturate(.83) brightness(1.025) drop-shadow(0 .75px 1px rgb(35 27 27 / 18%));
+  transform-origin: 6.3px .6px;
+  transform: rotate(0deg);
+  transition: transform 160ms cubic-bezier(.2,.7,.25,1);
+}
+.portfolio-cursor[data-kind="interactive"] .portfolio-cursor-hand {
+  opacity: 1;
+  transform: rotate(-4deg) scale(1.08);
+}
+.portfolio-cursor[data-pressed="true"] .portfolio-cursor-hand {
+  transform: rotate(1deg) scale(.91);
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html.portfolio-cursor-active,
+  html.portfolio-cursor-active body,
+  html.portfolio-cursor-active body * { cursor: none !important; }
+}
+@media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) {
+  .portfolio-cursor { display: none !important; }
+}

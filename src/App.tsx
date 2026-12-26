@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUpRight, ArrowRight, Heart, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin } from 'lucide-react';
 import EsteeCaseStudy from './EsteeCaseStudy';
 import PricePilotCaseStudy from './PricePilotCaseStudy';
 import ByotCaseStudy from './ByotCaseStudy';
-import DesignAsterisk from './DesignAsterisk';
 import { Analytics } from '@vercel/analytics/react';
+import { PlaygroundSection, PersonalNotes } from './PortfolioSections';
+import { GmailMark, PuzzleComposition, HeroLinks, ExpertiseSection, HomeExperience, ContactSection } from './HomeSections';
+import './home-redesign.css';
+import { HeroBackground } from './HeroBackground';
 
 function Avatar() {
   const [look, setLook] = useState({ x: 0, y: 0 });
@@ -59,42 +62,16 @@ function Avatar() {
         <path d="M114 169 Q86 265 131 336 M326 165 Q363 257 326 337" fill="none" stroke="#2c1b26" strokeWidth="26" strokeLinecap="round"/>
       </g>
     </svg>
-    <span className="accent-rays" aria-hidden="true"><DesignAsterisk /></span>
+    <span className="accent-rays" aria-hidden="true">✳</span>
     <span className="avatar-sparkle" aria-hidden="true">✦</span>
   </div>;
 }
 
 const projects = [
-  {
-    number: '01',
-    label: 'ENTERPRISE DESIGN ENGINEERING',
-    title: 'Estée Lauder Companies',
-    description: 'Reusable React experiences across distinct beauty brands, with a focus on design fidelity and performance.',
-    theme: 'estee',
-    tags: ['React', 'Drupal', 'Cross-brand UI'],
-    icon: 'ELC',
-    preview: '/brand/glam-desktop.webp'
-  },
-  {
-    number: '02',
-    label: 'INDEPENDENT PRODUCT',
-    title: 'BYOT Journal',
-    description: 'A launched voice-first journal evolving through usability research, personal reflection, and AI-assisted design engineering.',
-    theme: 'byot',
-    tags: ['Product design', 'React', 'AI'],
-    icon: 'byot.',
-    preview: '/byot/mind-atlas.webp'
-  },
-  {
-    number: '03',
-    label: 'ENTERPRISE PRODUCT PROTOTYPE',
-    title: 'PricePilot',
-    description: 'A role-aware workspace for pricing exceptions, financial insights, and cross-departmental approvals.',
-    theme: 'pricepilot',
-    tags: ['Product design', 'Design engineering', 'AI-assisted'],
-    icon: 'PricePilot',
-    preview: '/pricepilot/sales.webp'
-  },
+  { number: '01', label: 'ENTERPRISE DESIGN ENGINEERING', title: 'Estée Lauder Companies', description: 'Reusable React experiences across distinct beauty brands, with a focus on design fidelity and performance.', theme: 'estee', tags: ['React', 'Drupal', 'Cross-brand UI'], icon: 'ELC', preview: '/brand/glam-desktop.webp' },
+  { number: '02', label: 'INDEPENDENT PRODUCT', title: 'BYOT Journal', description: 'A launched voice-first journal evolving through usability research, personal reflection, and AI-assisted design engineering.', theme: 'byot', tags: ['Product design', 'React', 'AI'], icon: 'byot.', preview: '/byot/redesigned-homepage.jpg' },
+  { number: '03', label: 'ENTERPRISE PRODUCT PROTOTYPE', title: 'PricePilot', description: 'A role-aware workspace for pricing exceptions, financial insights, and cross-departmental approvals.', theme: 'pricepilot', tags: ['Product design', 'Design engineering', 'AI-assisted'], icon: 'PricePilot', preview: '/pricepilot/sales.webp' },
+  { number: '04', label: 'INDEPENDENT PRODUCT', title: 'Aura Pomodoro', description: 'A calming focus timer that brings together Pomodoro sessions, daily tasks, progress tracking, and ambient sound.', theme: 'aura', tags: ['Product design', 'Design engineering', 'Interaction design'], icon: 'Aura', preview: '/aura/preview.webp' },
 ];
 
 export default function App() {
@@ -104,98 +81,127 @@ export default function App() {
   useEffect(() => {
     if (route === '/') {
       const id = window.location.hash.slice(1);
-
-      if (['work', 'about', 'contact', 'top'].includes(id)) {
-        document.getElementById(id)?.scrollIntoView({
-          behavior: 'instant'
-        });
+      if (['work', 'experience', 'playground', 'about', 'contact', 'top'].includes(id)) {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
       }
     }
   }, [route]);
 
-  if (route === '/work/byot')
-    return <><ByotCaseStudy /><Analytics /></>;
-
-  if (route === '/work/pricepilot')
-    return <><PricePilotCaseStudy /><Analytics /></>;
-
-  if (route === '/work/estee')
-    return <><EsteeCaseStudy /><Analytics /></>;
-  
+  if (route === '/work/byot') return <><ByotCaseStudy /><Analytics /></>;
+  if (route === '/work/pricepilot') return <><PricePilotCaseStudy /><Analytics /></>;
+  if (route === '/work/estee') return <><EsteeCaseStudy /><Analytics /></>;
   return <>
-    <header className="site-header"><a className="wordmark" href="#top" aria-label="Evelina Lurye, back to top">Evelina Lurye<span>.</span></a>
-      <button className="mobile-menu" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(v => !v)}>{menuOpen ? 'Close' : 'Menu'}</button>
-      <nav id="main-nav" className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Main navigation"><a href="#work" onClick={() => setMenuOpen(false)}>Work</a><a href="#about" onClick={() => setMenuOpen(false)}>About</a><a href="mailto:hello@example.com" onClick={e => {e.preventDefault(); document.getElementById('contact')?.scrollIntoView({behavior:'smooth'}); setMenuOpen(false);}}>Contact</a></nav>
-    </header>
-    <main id="top">
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-copy"><div className="eyebrow"><span className="eyebrow-dot" /> CREATIVE THINKER. TECHNICAL BUILDER.</div>
-          <h1 id="hero-title">Design<br />Engineer<span className="period">.</span></h1>
-          <p className="handwritten">I'm creative, technical, <em>and</em> playful. <Heart size={30} strokeWidth={2.5} aria-hidden="true" /></p>
-          <p className="hero-description">I bring creative vision and technical precision together to build thoughtful, beautiful digital experiences.</p>
-          <a className="primary-button" href="#work">Explore my work <ArrowUpRight size={20}/></a>
-        </div>
-        <div className="hero-art"><Avatar /></div>
-        <a className="scroll-cue" href="#work" aria-label="Scroll to featured work"><ArrowDown size={18}/><span>SCROLL TO EXPLORE</span></a>
-      </section>
-      <section id="work" className="work-section" aria-labelledby="work-heading"><div className="section-topline"><div><p className="section-kicker">THE THINGS I MAKE</p><h2 id="work-heading">Selected <em>work.</em></h2></div><span className="section-aside">A little design. A little code.<br/>A lot of curiosity.</span></div>
-        <div className="projects">{projects.map(project => <article className="project-card" key={project.number}>
-          <a
-  className={`project-art project-art-link has-preview ${project.theme}`}
-  href={`/work/${project.theme}`}
-  aria-label={`Explore ${project.title}`}
->
-  <span className="project-art-kicker">
-    {project.label}
-  </span>
+    <div className="portfolio-home">
+      <header className="site-header"><a className="wordmark" href="#top" aria-label="Evelina Lurye, back to top">Evelina Lurye<span>.</span></a>
+        <button type="button" className="mobile-menu" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(v => !v)}>{menuOpen ? 'Close' : 'Menu'}</button>
+        <nav
+          id="main-nav"
+          className={menuOpen ? 'nav nav-open' : 'nav'}
+          aria-label="Main navigation"
+        >
+          <a href="#work" onClick={() => setMenuOpen(false)}>
+            Selected work
+          </a>
 
-  <div className="project-preview-frame">
-    <img
-      src={project.preview}
-      alt=""
-      loading="lazy"
-    />
-  </div>
-</a>
-          <div className="project-details"><div className="project-heading"><div><span className="project-number">{project.number} / {project.label}</span><h3>
-  <a
-    className="project-title-link"
-    href={`/work/${project.theme}`}
-  >
-    {project.title}
-  </a>
-</h3></div><a className="project-arrow-link" href={project.number === '01' ? '/work/estee' : project.number === '03' ? '/work/pricepilot' : '/work/byot'} aria-label={`Explore ${project.title}`}><ArrowUpRight size={24}/></a></div><p>{project.description}</p><a className="project-open" href={project.number === '01' ? '/work/estee' : project.number === '03' ? '/work/pricepilot' : '/work/byot'}>Explore case study <ArrowUpRight size={16}/></a>{(project.number === '02' || project.number === '03') && (
-  <a
-    className="project-live-link"
-    href={
-      project.number === '02'
-        ? 'https://byot-journal.com/'
-        : 'https://pricepilot-inc.vercel.app/'
-    }
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    {project.number === '02' ? 'Live product' : 'Live demo'}
-    <ArrowUpRight size={14} />
-  </a>
-)}<div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
-        </article>)}</div>
-        <p className="work-note">Explore the case studies or visit BYOT Journal live.</p>
-      </section>
-      <section className="pp-playground"><p className="section-kicker">COMING SOON / CREATIVE PLAYGROUND</p><h2>Room to <em>play.</em> <DesignAsterisk /></h2><p>Small experiments in interaction, motion, and the delightful details that make interfaces feel alive.</p></section>
-      <section id="about" className="about-section"><div className="about-sticker"><Sparkles size={35}/></div><div><p className="section-kicker">A LITTLE ABOUT ME</p><h2>Equal parts <em>logic</em><br/>and imagination<span className="period">.</span></h2><p>I'm a UX Engineer with a software engineering foundation and a love of thoughtful, expressive design. I care about the details people see—and the engineering that makes those details work.</p><a href="#contact" className="text-link">Say hello <ArrowRight size={20}/></a></div></section>
-      <section id="contact" className="contact-section">
-        <p className="section-kicker">LET'S MAKE SOMETHING GOOD</p><h2>Have something<br/>in mind<span className="question-mark">?</span></h2><p>I'd love to hear about interesting design engineering opportunities.</p>
-        <p className="contact-placeholder">
-          <a href="mailto:evelinalurye@gmail.com" rel="noopener noreferrer" data-token-index="1">
-            <span>evelinalurye@gmail.com</span></a> <span className="spacer-left">|</span>
-          <a href="https://www.linkedin.com/in/evelina-lurye-ux-engineer/" rel="noopener noreferrer" data-token-index="3" className="spacer-left">
-            <span>linkedin.com/in/evelina-lurye-ux-engineer</span></a> <span className="spacer-left">|</span>
-          <a href="https://github.com/elurye" rel="noopener noreferrer" data-token-index="5" className="spacer-left">
-            <span>https://github.com/elurye</span></a>
-        </p>
-      </section>
-    </main><footer><span>© {new Date().getFullYear()} Evelina Lurye</span><span>Designed with curiosity. Built with care. <span aria-hidden="true"><DesignAsterisk /></span></span></footer>
-     <Analytics />
+          <a href="#experience" onClick={() => setMenuOpen(false)}>
+            Experience
+          </a>
+
+          <div className="header-socials" role="group" aria-label="Contact links">
+            <a
+              href="https://www.linkedin.com/in/evelina-lurye-ux-engineer/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+              title="LinkedIn"
+            >
+              <Linkedin size={21} aria-hidden="true" />
+            </a>
+
+            <a
+              href="https://github.com/elurye"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+              title="GitHub"
+            >
+              <Github size={21} aria-hidden="true" />
+            </a>
+
+            <a
+              href="mailto:evelinalurye@gmail.com"
+              aria-label="Email Evelina"
+              title="Email Evelina"
+            >
+              <GmailMark />
+            </a>
+          </div>
+        </nav>
+      </header>
+      <main id="top">
+        <section className="home-hero hero-background-layout" aria-labelledby="hero-title">
+          <div className="home-hero-inner">
+            <HeroBackground/>
+            <div className="home-hero-copy">
+              <div className="hero-intro">
+                <div className="home-avatar"><Avatar/></div>
+                <div className="hero-intro-text">
+                  <p className="hero-greeting">Hi, I’m Evelina.</p>
+                  <h1 id="hero-title">Design Engineer<span>.</span></h1>
+                  <p className="hero-tagline">I make thoughtful things work beautifully.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <HeroLinks/>
+        </section>
+        <ExpertiseSection/>
+        <section id="work" className="home-work" aria-labelledby="work-heading">
+          <div className="home-section-wrap">
+            <div className="home-work-head"><h2 id="work-heading">Selected work.</h2></div>
+            <div className="home-projects">
+              {projects.map(project => {
+                const isAura = project.theme === 'aura';
+                const href = isAura ? 'https://aura-pomodoro-sage.vercel.app/' : '/work/' + project.theme;
+                const externalProps = isAura ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+                return <article className="home-project" key={project.number}>
+                  <a className={`home-project-image home-project-${project.theme}`} href={href} {...externalProps} aria-label={isAura ? `Try ${project.title} (opens in a new tab)` : `Explore ${project.title}`}>
+                    <div className="home-project-browser"><img src={project.preview} alt={project.title + ' project preview'} loading="lazy"/></div>
+                    <span className="home-project-arrow"><ArrowUpRight size={24} aria-hidden="true"/></span>
+                  </a>
+                  <div className="home-project-details">
+                    <p className="home-project-category">{project.label}</p>
+                    <h3><a href={href} {...externalProps}>{project.title}</a></h3>
+                    <p>{project.description}</p>
+                    <div className="home-project-links">
+                      <a className="home-inline-link" href={href} {...externalProps}>{isAura ? "Live demo" : "View case study"} <ArrowUpRight size={15}/></a>
+                      {project.theme === 'byot' && <a className="home-inline-link" href="https://byot-journal.com/" target="_blank" rel="noopener noreferrer">Live product <ArrowUpRight size={15}/></a>}
+                      {project.theme === 'pricepilot' && <a className="home-inline-link" href="https://pricepilot-inc.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo <ArrowUpRight size={15}/></a>}
+                    </div>
+                    <div className="home-project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+                  </div>
+                </article>
+              })}
+            </div>
+          </div>
+        </section>
+        <HomeExperience/>
+        <PlaygroundSection/>
+        <section id="about" className="home-about" aria-labelledby="about-heading">
+          <div className="home-section-wrap home-about-inner">
+            <div>
+              <h2 id="about-heading">A little about me.</h2>
+              <p>After spending the better part of my career working with Product Designers as an Frontend Engineer, I discovered a passion for bridging the gap between raw code and user empathy in UX Design. I always wanted to be involved in more than just how something was built. I wanted to understand why people needed it and how it could work better for them.</p>
+              <p>These days, I’m happiest when I can move between design and code, experiment, and turn an idea into something real.</p>
+              <PersonalNotes/>
+            </div>
+            <div className="home-about-play"><PuzzleComposition compact/></div>
+          </div>
+        </section>
+        <ContactSection/>
+      </main>
+      <footer className="home-footer"><span>© {new Date().getFullYear()} Evelina Lurye</span><a href="#top">Back to top ↑</a></footer>
+    </div>
+    <Analytics/>
   </>;
 }

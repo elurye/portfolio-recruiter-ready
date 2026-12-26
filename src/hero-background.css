@@ -1,0 +1,169 @@
+/* Full-bleed geometric hero. Kept separate from the approved lower-page styles. */
+.portfolio-home .home-hero.hero-background-layout {
+  max-width:none;
+  padding:0 0 34px;
+  overflow:hidden;
+}
+.portfolio-home .hero-background-layout::before { display:none; }
+.portfolio-home .hero-background-layout .home-hero-inner {
+  display:flex;
+  position:relative;
+  isolation:isolate;
+  align-items:center;
+  min-height:clamp(490px, 68svh, 660px);
+  padding:22px max(var(--home-pad), calc((100% - var(--home-width)) / 2 + var(--home-pad))) 48px;
+  overflow:hidden;
+}
+.portfolio-home .hero-background-layout .home-hero-copy {
+  width:100%;
+  max-width:var(--home-width);
+  margin:0 auto;
+  pointer-events:none;
+}
+.portfolio-home .hero-background-layout .hero-intro {
+  display:flex;
+  gap:clamp(24px, 3.5vw, 55px);
+  width:100%;
+  align-items:center;
+  justify-content:flex-start;
+  padding-top:0;
+}
+.portfolio-home .hero-background-layout .home-avatar {
+  flex:0 0 clamp(135px, 16vw, 215px);
+  background:#eca6d0;
+}
+.portfolio-home .hero-background-layout .hero-intro-text { min-width:0; }
+.portfolio-home .hero-background-layout .hero-greeting {
+  max-width:none;
+  margin:0 0 12px;
+  color:#242326;
+  font-weight:600;
+  line-height:1.1;
+  font-size:clamp(27px, 4vw, 54px);
+  letter-spacing:-.055em;
+}
+.portfolio-home .hero-background-layout h1 {
+  font-size:clamp(48px, 6.6vw, 98px);
+  letter-spacing:-.075em;
+  line-height:1.02;
+  font-weight:750;
+  margin:0 0 22px;
+  white-space:nowrap;
+}
+.portfolio-home .hero-background-layout h1 span { color:#d44f98; }
+.portfolio-home .hero-background-layout .hero-tagline {
+  font-size:clamp(18px, 2.2vw, 29px);
+  letter-spacing:-.035em;
+  line-height:1.4;
+  font-weight:450;
+  max-width:none;
+  margin:0;
+  color:#514e50;
+}
+.hero-background-art {
+  --hero-scroll:0;
+  position:absolute;
+  z-index:-1;
+  inset:29% 0 auto;
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  pointer-events:none;
+}
+.hero-bg-cell, .hero-bg-empty {
+  display:block;
+  position:relative;
+  aspect-ratio:1;
+  min-width:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  /* Pieces can travel outside their square; the hero itself clips the flight. */
+  overflow:visible;
+}
+.hero-bg-shape {
+  position:absolute;
+  inset:0;
+  display:block;
+  --exit-progress:clamp(0, calc((var(--hero-scroll) - var(--departure-start)) * 1.9), 1);
+  --flight:calc(var(--exit-progress) * var(--exit-progress) * (3 - 2 * var(--exit-progress)));
+  transform:
+    translate(calc(var(--flight) * var(--fly-x)), calc(var(--flight) * var(--fly-y)))
+    rotate(calc(var(--flight) * var(--fly-rotation)))
+    scale(calc(1 - .56 * var(--flight)));
+  opacity:clamp(0, calc(1 - var(--exit-progress) * 1.12), 1);
+  transform-origin:center;
+  pointer-events:none;
+}
+.hero-bg-shape > i {
+  position:absolute;
+  inset:0;
+  display:block;
+  background:var(--piece-fill);
+  border-radius:0 0 100% 0;
+  opacity:var(--piece-opacity);
+  transform:rotate(var(--piece-turn));
+  transition:transform .75s cubic-bezier(.16,.8,.25,1);
+  animation:hero-piece-compose 1.15s cubic-bezier(.2,.72,.2,1) var(--arrival-delay) backwards;
+}
+.hero-bg-shape > b {
+  display:block;
+  position:absolute;
+  width:11%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:#667469;
+  right:8%;
+  bottom:8%;
+  opacity:.75;
+  animation:hero-dot-enter .9s ease-out var(--arrival-delay) backwards;
+}
+.hero-bg-interactive { pointer-events:auto; cursor:pointer; }
+.hero-bg-interactive:disabled { pointer-events:none; cursor:default; }
+/* Hover is no longer a rotation: the assembled silhouette remains aligned
+   unless the visitor intentionally clicks a piece. */
+.hero-bg-interactive:not(:disabled):hover .hero-bg-shape > i { filter:brightness(1.035); }
+.hero-bg-interactive:not(:disabled):active .hero-bg-shape > i { filter:brightness(.98); }
+.portfolio-home .hero-bg-interactive:focus-visible { outline-offset:-4px; z-index:1; }
+.hero-background-art::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(90deg, #f8f6f1d9 0%, #f8f6f1bd 24%, #f8f6f164 51%, #f8f6f112 68%, transparent 80%);
+}
+@keyframes hero-piece-compose {
+  from { transform:rotate(var(--initial-turn)) scale(.52); opacity:0; }
+  35% { opacity:calc(var(--piece-opacity) * .6); }
+  to { transform:rotate(var(--piece-turn)) scale(1); opacity:var(--piece-opacity); }
+}
+@keyframes hero-dot-enter { from{opacity:0;transform:scale(0)} to{opacity:.75;transform:scale(1)} }
+.portfolio-home .hero-background-layout > .hero-links {
+  position:relative;
+  z-index:2;
+  margin:0 max(var(--home-pad), calc((100% - var(--home-width)) / 2 + var(--home-pad)));
+}
+@media(max-width:950px) {
+  .portfolio-home .hero-background-layout .home-hero-inner { min-height:clamp(460px, 68svh, 620px); }
+  .portfolio-home .hero-background-layout .hero-intro { gap:24px; }
+  .portfolio-home .hero-background-layout h1 { white-space:normal; font-size:clamp(43px,7.4vw,72px); margin-bottom:16px; }
+  .hero-background-art { inset:31% 0 auto; grid-template-columns:repeat(6,minmax(0,1fr)); }
+}
+@media(max-width:760px) {
+  .portfolio-home .hero-background-layout .home-hero-inner {
+    min-height:clamp(390px, 58svh, 505px);
+    padding:34px var(--home-pad) 42px;
+  }
+  .portfolio-home .hero-background-layout .hero-intro { flex-direction:column; align-items:flex-start; padding-top:0; gap:22px; }
+  .portfolio-home .hero-background-layout .home-avatar { flex:0 0 auto; width:clamp(96px,29vw,132px); }
+  .portfolio-home .hero-background-layout .hero-greeting { font-size:clamp(23px,6vw,31px); margin-bottom:9px; }
+  .portfolio-home .hero-background-layout h1 { font-size:clamp(44px, 11vw, 68px); line-height:.98; margin-bottom:16px; }
+  .portfolio-home .hero-background-layout .hero-tagline { font-size:clamp(18px,4.2vw,22px); max-width:340px; }
+  .hero-background-art { inset:30% -26% auto -26%; width:152%; }
+  .hero-background-art::after { background:linear-gradient(90deg,#f8f6f1e8 0%,#f8f6f1c9 36%,#f8f6f17a 63%,transparent 100%); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-bg-shape { transform:none; opacity:1; }
+  .hero-bg-shape > i, .hero-bg-shape > b { animation:none; transition:none; }
+}
