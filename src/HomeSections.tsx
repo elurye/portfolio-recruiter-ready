@@ -46,15 +46,15 @@ export function PuzzleComposition({ compact = false }: { compact?: boolean }) {
 
 export function HeroLinks() {
   return <div className="hero-links">
-    <a className="hero-link hero-link-work" href="#work"><span><strong>Selected work</strong><small>Estée Lauder · BYOT · PricePilot</small></span><ArrowUpRight size={22} aria-hidden="true"/><i aria-hidden="true"/></a>
+    <a className="hero-link hero-link-work" href="#work"><span><strong>Selected work</strong><small>Estée Lauder · BYOT · PricePilot · Aura Pomodoro</small></span><ArrowUpRight size={22} aria-hidden="true"/><i aria-hidden="true"/></a>
     <a className="hero-link hero-link-career" href="#experience"><span><strong>Experience</strong><small>18 years in software engineering</small></span><ArrowUpRight size={22} aria-hidden="true"/><i aria-hidden="true"/></a>
     <a className="hero-link hero-link-about" href="#about"><span><strong>About me</strong><small>From engineering to design</small></span><ArrowUpRight size={22} aria-hidden="true"/><i aria-hidden="true"/></a>
   </div>;
 }
 
 const expertise = [
-  { title: 'Product design', description: 'I listen to the users involved and collect quantitative and qualtitative research to understand the challenges and then examine `how might we...?` solve them. I practice the double diamond technique to think expansively and contractively. I weigh business requirements with customer feedback to make complex workflows intuitive and delightful.', tone: 'sage', example: 'Research · Wireframing · Prototyping' },
-  { title: 'Frontend engineering', description: 'I have more than 15 years of pure frontend engineering experience. I turned designs into working, responsive interfaces with React, TypeScript, CSS and many more. I have developed a sharp eye for details that make an experience feel fast, accessible, and reliable.', tone: 'blue', example: 'React · TypeScript · Performance' },
+  { title: 'Product design', description: 'I listen to the users involved and collect quantitative and qualitative research to understand the challenges and then examine how might we solve them. I practice the double diamond technique to think expansively and contractively. I weigh business requirements with customer feedback to make complex workflows intuitive and delightful.', tone: 'sage', example: 'Research · Wireframing · Prototyping' },
+  { title: 'Frontend engineering', description: 'With 15+ years of frontend engineering experience, I turn designs into responsive, accessible interfaces using React, TypeScript and CSS. I pay attention to the details that make an experience feel fast, intuitive and reliable.', tone: 'blue', example: 'React · TypeScript · Performance' },
   { title: 'Interaction & motion', description: 'I enjoy the intersection of visual design and code: the small transitions, playful moments, and considered interactions that give a product personality without getting in the way.', tone: 'blush', example: 'CSS · Motion · Interaction design' },
   { title: 'End-to-end product building', description: 'With BYOT Journal, I brought a voice-first product from idea to launch, then used testing and feedback to refine both the experience and the implementation.', tone: 'ink', example: 'AI-assisted development · Iteration · Deployment' },
 ];

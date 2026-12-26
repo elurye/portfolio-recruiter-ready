@@ -191,7 +191,7 @@ export default function App() {
           <div className="home-section-wrap home-about-inner">
             <div>
               <h2 id="about-heading">A little about me.</h2>
-              <p>After spending the better part of my career working with Product Designers as an Frontend Engineer, I discovered a passion for bridging the gap between raw code and user empathy in UX Design. I always wanted to be involved in more than just how something was built. I wanted to understand why people needed it and how it could work better for them.</p>
+              <p>After spending the better part of my career working with Product Designers as a Frontend Engineer, I discovered a passion for bridging the gap between raw code and user empathy in UX Design. I always wanted to be involved in more than just how something was built. I wanted to understand why people needed it and how it could work better for them.</p>
               <p>These days, I’m happiest when I can move between design and code, experiment, and turn an idea into something real.</p>
               <PersonalNotes/>
             </div>
