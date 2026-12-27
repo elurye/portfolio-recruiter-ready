@@ -175,13 +175,13 @@ export default function ByotCaseStudy() {
 
     <Section label="The capture experience" id="capture">
       <h2>One entry flow. <em>Fewer decisions.</em></h2>
-      <p>The same familiar entry surface is used to try BYOT from the homepage and to create or edit an entry in the journal. Spoken words appear while recording. Once the person finishes speaking, the app automatically starts processing rather than asking them to take another action.</p>
+      <p>In the signed-in journal, speaking and writing share the same New entry dialog. The date and time are visible, spoken words appear as a live transcript, and the interface makes the next action clear. When the person finishes speaking, BYOT automatically begins processing and saves the complete entry.</p>
       <div className="byot-comparison byot-capture-comparison">
-        <article><span className="byot-evidence-label">Earlier interface</span><Shot file="voice-listening.webp" alt="Earlier live voice recording interface with a separate stop control" caption="The original recorder and its prominent technical controls."/></article>
-        <article><span className="byot-evidence-label">Redesign iteration</span><Shot file="redesign-start-entry.webp" alt="Redesigned Start an entry dialog with a text area and microphone action" caption="Both input methods live in the same calm, uncluttered dialog."/></article>
+        <article><span className="byot-evidence-label">Before · earlier interface</span><Shot file="voice-listening.webp" alt="Earlier live voice recording interface with a separate stop control" caption="The original recorder and its prominent technical controls."/></article>
+        <article><span className="byot-evidence-label">After · signed-in journal</span><Shot file="signed-in-listening.webp" alt="New entry dialog in the redesigned journal, showing date and time, live transcription, listening feedback and a single I'm Done button" caption="A shared writing and recording surface, with live feedback and one clear action to finish speaking."/></article>
       </div>
-      <div className="byot-flow-note"><AudioLines size={26}/><div><b>Recording → processing → reflection</b><p>The process action is unavailable while listening. Stopping triggers contextual transcription cleanup and feedback. For signed-in users, the completed entry is saved automatically.</p></div></div>
-      <Shot file="redesign-processing.webp" alt="Redesign iteration showing the processing dialog with the message Organizing your journal entry" caption="Processing state from the redesign QA sessions."/>
+      <div className="byot-flow-note"><AudioLines size={26}/><div><b>Recording → processing → reflection</b><p>While listening, the only recording action is I'm Done. Finishing triggers contextual transcription cleanup and feedback. The completed signed-in entry is saved automatically.</p></div></div>
+      <Shot file="signed-in-processing.webp" alt="New entry dialog in the signed-in journal, showing Processing your journal entry and confirmation that the entry will be saved when processing is complete" caption="The automatic processing state communicates what is happening and when the entry will be saved."/>
       <h3>Experience the interaction</h3>
       <EntryFlow/>
     </Section>
