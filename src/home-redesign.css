@@ -241,3 +241,24 @@
   .home-hero-art .puzzle-module { transform:none; }
   .expertise-card, .expertise-intro { position:static; }
 }
+@media (max-width: 760px) and (min-height: 520px)
+  and (prefers-reduced-motion: no-preference) {
+
+  .expertise-stack {
+    --expertise-peek: clamp(72px, 9vh, 84px);
+  }
+
+  .expertise-card {
+    position: sticky;
+    top: calc(12px + var(--stack-offset, 0) * var(--expertise-peek));
+    z-index: calc(var(--stack-offset, 0) + 1);
+    padding-top: 16px;
+  }
+
+  .expertise-card h3 {
+    display: flex;
+    align-items: center;
+    min-height: calc(var(--expertise-peek) - 26px);
+    margin-bottom: 14px;
+  }
+}
